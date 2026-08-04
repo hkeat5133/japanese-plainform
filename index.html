@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N5 普通形速習</title>
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0284c7">
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-soft: #e0f2fe;
+            --accent-pink: #b91c1c;
+            --accent-pink-soft: #fee2e2;
+            --accent-amber: #eab308;
+            --accent-amber-soft: #fef3c7;
+            --success: #15803d;
+            --success-soft: #dcfce7;
+            
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --border-light: #e2e8f0;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-pill: 9999px;
+            --shadow-subtle: 0 2px 4px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-button: 0 4px 10px rgba(2, 132, 199, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans TC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 12px;
+            overflow: hidden; /* 🚀 開啟畫面顯示時禁止整個頁面滑動 */
+        }
+
+        body.splash-active {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* 🚀 啟動動畫畫面核心樣式 */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #splash-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .splash-logo-box {
+            width: 110px;
+            height: 110px;
+            border-radius: 26px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            animation: pulseLogo 1.6s infinite alternate ease-in-out;
+            margin-bottom: 22px;
+            overflow: hidden;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .splash-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .splash-title {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin-bottom: 12px;
+        }
+        .splash-spinner {
+            width: 26px;
+            height: 26px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes pulseLogo {
+            0% { transform: scale(0.92); opacity: 0.8; }
+            100% { transform: scale(1.08); opacity: 1; }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 24px 16px 18px;
+            text-align: center;
+            box-shadow: var(--shadow-button);
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #e0f2fe;
+            font-weight: 500;
+        }
+
+        /* NAVIGATION TABS (iOS Style Tab Bar) */
+        .nav-tabs {
+            display: flex;
+            background: #e2e8f0;
+            padding: 6px;
+            gap: 4px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 4px;
+            border: none;
+            background: transparent;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .tab-btn.active {
+            background: var(--bg-card);
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            font-weight: 800;
+        }
+
+        /* MAIN SECTIONS */
+        .view-section {
+            display: none;
+            padding: 20px 16px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RUBY (FURIGANA) STYLING */
+        ruby {
+            ruby-align: center;
+        }
+
+        rt {
+            font-size: 0.45em;
+            font-weight: 800;
+            color: var(--primary-dark);
+            user-select: none;
+            line-height: 1.2;
+        }
+
+        /* TRUE PILL CHIPS (真正的膠囊按鈕) */
+        .filter-group {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-subtle);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .filter-header {
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: var(--bg-card);
+        }
+
+        .filter-header:hover {
+            background: var(--primary-soft);
+        }
+
+        .filter-header-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-icon-chevron {
+            font-size: 12px;
+            color: var(--text-sub);
+            transition: transform 0.3s ease;
+        }
+
+        .filter-group.open .filter-icon-chevron {
+            transform: rotate(180deg);
+        }
+
+        .filter-content {
+            display: none;
+            padding: 0 16px 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .filter-group.open .filter-content {
+            display: block;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .chip-checkbox {
+            display: none;
+        }
+
+        .chip-label {
+            padding: 8px 16px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chip-label:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .chip-checkbox:checked + .chip-label {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-button);
+        }
+
+        .chip-checkbox:checked + .chip-label::before {
+            content: "✓";
+            font-weight: 900;
+        }
+
+        /* QUIZ QUESTION CARD */
+        .quiz-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .card-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .badge-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .badge-pill {
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .badge-category {
+            background: var(--accent-pink-soft);
+            color: var(--accent-pink);
+        }
+
+        .badge-target {
+            background: var(--accent-amber-soft);
+            color: #b45309;
+        }
+
+        .badge-remaining {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+        }
+
+        .badge-correct-count {
+            background: var(--success-soft);
+            color: var(--success);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .badge-correct-count:hover { transform: scale(1.05); }
+
+        .badge-incorrect-count {
+            background: var(--accent-pink-soft);
+            color: var(--accent-pink);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .badge-incorrect-count:hover { transform: scale(1.05); }
+
+        .btn-reset-sm {
+            padding: 6px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text-sub);
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .btn-reset-sm:hover {
+            background: var(--bg-page);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .polite-word-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0 4px;
+        }
+
+        .polite-word {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .polite-meaning {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+
+        /* CHOICE OPTIONS GRID (2x2格) */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .choice-btn {
+            padding: 18px 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-subtle);
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .choice-btn.correct {
+            background: var(--success-soft) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .choice-btn.wrong {
+            background: var(--accent-pink-soft) !important;
+            border-color: var(--accent-pink) !important;
+            color: var(--accent-pink) !important;
+        }
+
+        .choice-btn:disabled {
+            cursor: default;
+        }
+
+        /* TYPE INPUT CONTAINER */
+        .type-input-container {
+            margin-bottom: 20px;
+        }
+
+        .type-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .type-input {
+            flex: 1;
+            padding: 16px 20px;
+            font-size: 20px;
+            font-weight: 700;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            outline: none;
+            transition: all 0.2s ease;
+            background: var(--bg-card);
+            color: var(--text-main);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .type-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .type-input:disabled {
+            background: var(--bg-page);
+            color: var(--text-sub);
+        }
+
+        .submit-btn {
+            padding: 0 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-button);
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .input-hint-bar {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        kbd {
+            background: var(--bg-page);
+            color: var(--text-main);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            border: 1px solid var(--border-light);
+        }
+
+        /* MODAL POPUP STYLING */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(2px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+            text-align: left;
+            border: 1px solid var(--border-light);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+        }
+
+        .modal-text {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            background: var(--bg-page);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .modal-next-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 14px;
+            font-size: 15px;
+        }
+
+        .btn-next {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-button);
+        }
+
+        .btn-next:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* FLASHCARD VIEW */
+        .card-perspective {
+            perspective: 1000px;
+            width: 100%;
+            height: 300px;
+            margin: 16px 0;
+            cursor: pointer;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #fefce8 0%, #faf5ff 100%);
+            border-color: #f0abfc;
+            align-items: stretch;
+            justify-content: center;
+        }
+
+        .card-hint-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-top: 14px;
+        }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .form-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: var(--radius-md);
+            border: 1px solid #f0abfc;
+        }
+
+        .form-item-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #9333ea;
+            margin-bottom: 2px;
+        }
+
+        .form-item-value {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        /* CHEATSHEET VIEW */
+        .rules-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-subtle);
+            margin-bottom: 20px;
+        }
+
+        .rules-table th, .rules-table td {
+            padding: 12px 14px;
+            font-size: 13px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .rules-table th {
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .rules-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 800;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-sub);
+            cursor: pointer;
+            box-shadow: var(--shadow-subtle);
+        }
+        .btn-secondary:hover { background: var(--bg-page); color: var(--text-main); }
+
+        @media (max-width: 380px) {
+            .tab-btn { font-size: 10px; padding: 8px 1px; }
+            .polite-word { font-size: 32px; }
+        }
+
+        @media (max-width: 640px) {
+            .type-input-group { flex-direction: column; }
+            .submit-btn { width: 100%; padding: 12px; justify-content: center; }
+        }
+    </style>
+</head>
+<body class="splash-active">
+
+<!-- 🚀 啟動動畫畫面 (Splash Screen) -->
+<div id="splash-screen">
+    <div class="splash-logo-box">
+        <img src="icon-512.png" alt="App Logo" onerror="this.onerror=null; this.parentNode.innerHTML='<i class=&quot;fa-solid fa-graduation-cap&quot; style=&quot;font-size:48px; color:#0284c7;&quot;></i>';">
+    </div>
+    <div class="splash-title">N5 普通形速習</div>
+    <div class="splash-spinner"></div>
+</div>
+
+<div class="app-container">
+    <!-- HEADER -->
+    <header>
+        <h1>N5 普通形速習</h1>
+        <p>提供「選擇題測驗」與「打字特訓」，快速熟悉普通形變化</p>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('choice')">
+            <i class="fa-solid fa-list-check"></i> 選擇題測驗
+        </button>
+        <button class="tab-btn" onclick="switchTab('quiz')">
+            <i class="fa-solid fa-bolt"></i> 打字測驗
+        </button>
+        <button class="tab-btn" onclick="switchTab('flashcards')">
+            <i class="fa-solid fa-layer-group"></i> 翻牌單字卡
+        </button>
+        <button class="tab-btn" onclick="switchTab('cheatsheet')">
+            <i class="fa-solid fa-book-bookmark"></i> 文法速查
+        </button>
+    </div>
+
+    <!-- VIEW 1: MULTIPLE CHOICE QUIZ MODE -->
+    <div id="view-choice" class="view-section active">
+        <div class="quiz-card">
+            <div class="card-header-bar">
+                <button class="btn-reset-sm" onclick="resetChoiceQuiz()"><i class="fa-solid fa-rotate-right"></i> 重置</button>
+                <div style="display: flex; gap: 4px; align-items: center;">
+                    <span class="badge-pill badge-correct-count" id="cq-correct-btn" onclick="showHistory('choice', 'correct')" title="點擊查看答對清單">對: 0</span>
+                    <span class="badge-pill badge-incorrect-count" id="cq-incorrect-btn" onclick="showHistory('choice', 'incorrect')" title="點擊查看答錯清單">錯: 0</span>
+                    <span class="badge-pill badge-remaining" id="cq-remaining">剩餘：-- 題</span>
+                </div>
+            </div>
+            
+            <div class="polite-word-wrapper">
+                <div class="polite-word" id="cq-word">行きます</div>
+            </div>
+            
+            <div class="polite-meaning" id="cq-meaning">（丁寧形：去）</div>
+
+            <div class="badge-group">
+                <span class="badge-pill badge-category" id="cq-category">動詞 I 類</span>
+                <span class="badge-pill badge-target" id="cq-target">目標：過去否定</span>
+            </div>
+        </div>
+
+        <div class="choice-grid" id="choice-grid">
+            <button class="choice-btn">選項 A</button>
+            <button class="choice-btn">選項 B</button>
+            <button class="choice-btn">選項 C</button>
+            <button class="choice-btn">選項 D</button>
+        </div>
+    </div>
+
+    <!-- VIEW 2: TYPING QUIZ MODE -->
+    <div id="view-quiz" class="view-section">
+        <div class="filter-group" id="typing-filter-group">
+            <div class="filter-header" onclick="toggleFilterGroup('typing-filter-group')">
+                <div class="filter-header-title">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>題目範圍設定</span>
+                </div>
+                <i class="fa-solid fa-chevron-down filter-icon-chevron"></i>
+            </div>
+            <div class="filter-content">
+                <div class="filter-options">
+                    <input type="checkbox" id="cat-v1" class="chip-checkbox" checked onchange="updateFilters()">
+                    <label for="cat-v1" class="chip-label">動詞 I 類</label>
+
+                    <input type="checkbox" id="cat-v2" class="chip-checkbox" checked onchange="updateFilters()">
+                    <label for="cat-v2" class="chip-label">動詞 II 類</label>
+
+                    <input type="checkbox" id="cat-v3" class="chip-checkbox" checked onchange="updateFilters()">
+                    <label for="cat-v3" class="chip-label">動詞 III 類</label>
+
+                    <input type="checkbox" id="cat-adj-i" class="chip-checkbox" checked onchange="updateFilters()">
+                    <label for="cat-adj-i" class="chip-label">い形容詞</label>
+
+                    <input type="checkbox" id="cat-adj-na" class="chip-checkbox" checked onchange="updateFilters()">
+                    <label for="cat-adj-na" class="chip-label">な形容詞 / 名詞</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="card-header-bar">
+                <button class="btn-reset-sm" onclick="resetQuiz()"><i class="fa-solid fa-rotate-right"></i> 重置</button>
+                <div style="display: flex; gap: 4px; align-items: center;">
+                    <span class="badge-pill badge-correct-count" id="tq-correct-btn" onclick="showHistory('typing', 'correct')" title="點擊查看答對清單">對: 0</span>
+                    <span class="badge-pill badge-incorrect-count" id="tq-incorrect-btn" onclick="showHistory('typing', 'incorrect')" title="點擊查看答錯清單">錯: 0</span>
+                    <span class="badge-pill badge-remaining" id="q-remaining">剩餘：-- 題</span>
+                </div>
+            </div>
+            
+            <div class="polite-word-wrapper">
+                <div class="polite-word" id="q-word">行きます</div>
+            </div>
+            
+            <div class="polite-meaning" id="q-meaning">（丁寧形：去）</div>
+
+            <div class="badge-group">
+                <span class="badge-pill badge-category" id="q-category">動詞 I 類</span>
+                <span class="badge-pill badge-target" id="q-target">目標：過去否定</span>
+            </div>
+        </div>
+
+        <div class="type-input-container">
+            <div class="type-input-group">
+                <input type="text" id="type-input" class="type-input" placeholder="請輸入對應普通形（如：行く、行かない）" autocomplete="off" onkeydown="handleInputKeydown(event)">
+                <button class="submit-btn" id="submit-btn" onclick="checkTypeAnswer()"><i class="fa-solid fa-paper-plane"></i> 檢查答案</button>
+            </div>
+            <div class="input-hint-bar">
+                <i class="fa-solid fa-keyboard"></i> 小提示：可輸入假名或日文漢字。輸入完按 <kbd>Enter</kbd> 檢查。
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 3: FLASHCARDS MODE -->
+    <div id="view-flashcards" class="view-section">
+        <div class="filter-group" id="flashcard-filter-group">
+            <div class="filter-header" onclick="toggleFilterGroup('flashcard-filter-group')">
+                <div class="filter-header-title">
+                    <i class="fa-solid fa-filter"></i>
+                    <span>單字類別篩選</span>
+                </div>
+                <i class="fa-solid fa-chevron-down filter-icon-chevron"></i>
+            </div>
+            <div class="filter-content">
+                <div class="filter-options">
+                    <input type="radio" name="fc-cat" id="fc-all" class="chip-checkbox" checked onchange="filterFlashcards('all')">
+                    <label for="fc-all" class="chip-label">全部單字</label>
+
+                    <input type="radio" name="fc-cat" id="fc-verb" class="chip-checkbox" onchange="filterFlashcards('verb')">
+                    <label for="fc-verb" class="chip-label">所有動詞</label>
+
+                    <input type="radio" name="fc-cat" id="fc-adj" class="chip-checkbox" onchange="filterFlashcards('adj')">
+                    <label for="fc-adj" class="chip-label">形容詞 / 名詞</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-perspective" onclick="flipCard()">
+            <div id="flashcard" class="flashcard">
+                <div class="card-front">
+                    <span class="badge-pill badge-category" id="fc-cat-badge">動詞 I 類</span>
+                    <div style="font-size: 38px; font-weight: 900; margin: 14px 0;" id="fc-polite">行きます</div>
+                    <div style="font-size: 15px; color: var(--text-sub); font-weight: 600;" id="fc-meaning">意思：去</div>
+                    <div class="card-hint-text"><i class="fa-solid fa-rotate"></i> 點擊卡片翻面檢視四態變化</div>
+                </div>
+                <div class="card-back">
+                    <div style="font-weight: 800; color: #9333ea; margin-bottom: 12px; text-align: center; font-size: 13px;">普通形四態變化：</div>
+                    <div class="forms-grid">
+                        <div class="form-item">
+                            <div class="form-item-label">現在肯定 (辭書形)</div>
+                            <div class="form-item-value" id="fc-f1">行く</div>
+                        </div>
+                        <div class="form-item">
+                            <div class="form-item-label">現在否定 (ない形)</div>
+                            <div class="form-item-value" id="fc-f2">行かない</div>
+                        </div>
+                        <div class="form-item">
+                            <div class="form-item-label">過去肯定 (た形)</div>
+                            <div class="form-item-value" id="fc-f3">行った</div>
+                        </div>
+                        <div class="form-item">
+                            <div class="form-item-label">過去否定 (なかった)</div>
+                            <div class="form-item-value" id="fc-f4">行かなかった</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+            <button class="btn-secondary" onclick="prevFlashcard()"><i class="fa-solid fa-chevron-left"></i> 上一張</button>
+            <span style="font-weight: 800; color: var(--text-sub); font-size: 13px;" id="fc-counter">1 / --</span>
+            <button class="btn-next" onclick="nextFlashcard()" style="width: auto; padding: 10px 20px;">下一張 <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- VIEW 4: CHEATSHEET MODE -->
+    <div id="view-cheatsheet" class="view-section">
+        <h3 style="font-size: 15px; color: var(--primary-dark); margin-bottom: 10px; font-weight: 800;"><i class="fa-solid fa-list-check"></i> 1. 動詞普通形變化法則</h3>
+        <table class="rules-table">
+            <thead>
+                <tr>
+                    <th>時態 / 類別</th>
+                    <th>一類動詞 (書きます)</th>
+                    <th>二類動詞 (食べます)</th>
+                    <th>三類動詞 (します / きます)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>現在肯定</strong> (辭書形)</td>
+                    <td>う段音 <br><span class="tag">書く</span></td>
+                    <td>去ます + る <br><span class="tag">食べる</span></td>
+                    <td><span class="tag">する</span> / <span class="tag">くる</span></td>
+                </tr>
+                <tr>
+                    <td><strong>現在否定</strong> (ない形)</td>
+                    <td>あ段音 + ない <br><span class="tag">書かない</span></td>
+                    <td>去ます + ない <br><span class="tag">食べない</span></td>
+                    <td><span class="tag">しない</span> / <span class="tag">こない</span></td>
+                </tr>
+                <tr>
+                    <td><strong>過去肯定</strong> (た形)</td>
+                    <td>促音/撥音/濁音化 <br><span class="tag">書いた</span></td>
+                    <td>去ます + た <br><span class="tag">食べた</span></td>
+                    <td><span class="tag">した</span> / <span class="tag">きた</span></td>
+                </tr>
+                <tr>
+                    <td><strong>過去否定</strong> (なかった)</td>
+                    <td>あ段音 + なかった <br><span class="tag">書かなかった</span></td>
+                    <td>去ます + なかった <br><span class="tag">食べなかった</span></td>
+                    <td><span class="tag">しなかった</span> / <span class="tag">こなかった</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="font-size: 15px; color: var(--primary-dark); margin-bottom: 10px; font-weight: 800;"><i class="fa-solid fa-list-check"></i> 2. 形容詞與名詞普通形法則</h3>
+        <table class="rules-table">
+            <thead>
+                <tr>
+                    <th>時態 / 類別</th>
+                    <th>い形容詞 (高いです)</th>
+                    <th>な形容詞 (親切です)</th>
+                    <th>名詞 (雨です)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>現在肯定</strong></td>
+                    <td>去掉 です <br><span class="tag">高い</span></td>
+                    <td>です → <strong>だ</strong> <br><span class="tag">親切だ</span></td>
+                    <td>です → <strong>だ</strong> <br><span class="tag">雨だ</span></td>
+                </tr>
+                <tr>
+                    <td><strong>現在否定</strong></td>
+                    <td>去です 留 <strong>くない</strong> <br><span class="tag">高くない</span></td>
+                    <td>改 <strong>じゃない</strong> <br><span class="tag">親切じゃない</span></td>
+                    <td>改 <strong>じゃない</strong> <br><span class="tag">雨じゃない</span></td>
+                </tr>
+                <tr>
+                    <td><strong>過去肯定</strong></td>
+                    <td>去です 留 <strong>かった</strong> <br><span class="tag">高かった</span></td>
+                    <td>改 <strong>だった</strong> <br><span class="tag">親切だった</span></td>
+                    <td>改 <strong>だった</strong> <br><span class="tag">雨だった</span></td>
+                </tr>
+                <tr>
+                    <td><strong>過去否定</strong></td>
+                    <td>去です 留 <strong>くなかった</strong> <br><span class="tag">高くなかった</span></td>
+                    <td>改 <strong>じゃなかった</strong> <br><span class="tag">親切じゃなかった</span></td>
+                    <td>改 <strong>じゃなかった</strong> <br><span class="tag">雨じゃなかった</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SHARED CUSTOM MODAL POPUP FOR FEEDBACK -->
+<div id="feedback-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div id="modal-title" class="modal-title"></div>
+        <div id="modal-text" class="modal-text"></div>
+        <button id="modal-next-btn" class="btn-next modal-next-btn">
+            下一題 <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- CUSTOM NOTIFICATION / ALERT MODAL -->
+<div id="custom-alert-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align: center; max-width: 360px;">
+        <div id="custom-alert-title" class="modal-title" style="justify-content: center; color: var(--primary);">提示訊息</div>
+        <div id="custom-alert-text" class="modal-text" style="text-align: center; margin-bottom: 20px;"></div>
+        <button class="btn-next modal-next-btn" onclick="closeCustomAlert()" style="justify-content: center;">確定</button>
+    </div>
+</div>
+
+<!-- HISTORY LIST MODAL -->
+<div id="history-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px; max-height: 80vh; display: flex; flex-direction: column;">
+        <div id="history-modal-title" class="modal-title">答題紀錄列表</div>
+        <div id="history-modal-content" style="overflow-y: auto; flex: 1; max-height: 50vh; margin-bottom: 16px; padding-right: 4px;">
+            <!-- 內容動態帶入 -->
+        </div>
+        <button class="btn-next modal-next-btn" onclick="closeHistoryModal()" style="background: var(--text-main); justify-content: center;">關閉視窗</button>
+    </div>
+</div>
+
+<script>
+    // --- 註冊 Service Worker (PWA) ---
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js')
+                .then((reg) => console.log('Service Worker 註冊成功:', reg.scope))
+                .catch((err) => console.log('Service Worker 註冊失敗:', err));
+        });
+    }
+
+    // --- 🚀 頁面載入完成後，控制 2 秒 (2000 毫秒) 後觸發淡出並解除禁止滑動 ---
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen');
+            if (splash) {
+                splash.classList.add('fade-out');
+            }
+            // 2 秒後移除 body 的 splash-active 類別，恢復正常捲動
+            document.body.classList.remove('splash-active');
+        }, 2000);
+    });
+
+    // --- 自訂精緻 Alert 函式 (取代瀏覽器原生 alert) ---
+    function showCustomAlert(message, title = "提示訊息") {
+        document.getElementById('custom-alert-title').textContent = title;
+        document.getElementById('custom-alert-text').textContent = message;
+        document.getElementById('custom-alert-modal').classList.add('show');
+    }
+
+    function closeCustomAlert() {
+        document.getElementById('custom-alert-modal').classList.remove('show');
+    }
+
+    // --- N5 單字資料庫 ---
+    const vocabulary = [
+        // Group 1 Verbs
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>行<rt>い</rt></ruby>きます", politeText: "行きます", meaning: "去",
+            forms: { presAff: ["行く", "いく"], presNeg: ["行かない", "いかない"], pastAff: ["行った", "いった"], pastNeg: ["行かなかった", "いかなかった"] },
+            rule: "一類動詞：辭書形為 u 段音，ない形為 a 段音 + ない，た形進行促音便（行った）。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>買<rt>か</rt></ruby>います", politeText: "買います", meaning: "買",
+            forms: { presAff: ["買う", "かう"], presNeg: ["買わない", "かわない"], pastAff: ["買った", "かった"], pastNeg: ["買わなかった", "かわなかった"] },
+            rule: "字尾「い」在ない形特例變為「わ」：買わない；た形進行促音便：買った。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>会<rt>あ</rt></ruby>います", politeText: "会います", meaning: "會面 / 見面",
+            forms: { presAff: ["会う", "あう"], presNeg: ["会わない", "あわない"], pastAff: ["会った", "あった"], pastNeg: ["会わなかった", "あわなかった"] },
+            rule: "字尾「い」在ない形特例變為「わ」：会わない；た形進行促音便：会った。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>書<rt>か</rt></ruby>きます", politeText: "書きます", meaning: "寫",
+            forms: { presAff: ["書く", "かく"], presNeg: ["書かない", "かかない"], pastAff: ["書いた", "かいた"], pastNeg: ["書かなかった", "かかなかった"] },
+            rule: "字尾「き」的た形進行「い音便」：書いた。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>聞<rt>き</rt></ruby>きます", politeText: "聞きます", meaning: "聽 / 詢問",
+            forms: { presAff: ["聞く", "きく"], presNeg: ["聞かない", "きかない"], pastAff: ["聞いた", "きいた"], pastNeg: ["聞かなかった", "きかなかった"] },
+            rule: "字尾「き」的た形進行「い音便」：聞いた。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>歩<rt>ある</rt></ruby>きます", politeText: "歩きます", meaning: "走路",
+            forms: { presAff: ["歩く", "あるく"], presNeg: ["歩かない", "あるかない"], pastAff: ["歩いた", "あるいた"], pastNeg: ["歩かなかった", "あるかなかった"] },
+            rule: "字尾「き」的た形進行「い音便」：歩いた。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>泳<rt>およ</rt></ruby>ぎます", politeText: "泳ぎます", meaning: "游泳",
+            forms: { presAff: ["泳ぐ", "およぐ"], presNeg: ["泳がない", "およがない"], pastAff: ["泳いだ", "およいだ"], pastNeg: ["泳がなかった", "およがなかった"] },
+            rule: "字尾「ぎ」的た形進行濁化「い音便」：泳いだ。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>飲<rt>の</rt></ruby>んでいます", politeText: "飲んでいます", meaning: "正在喝",
+            forms: { presAff: ["飲んでいる", "のんでいる"], presNeg: ["飲んでいない", "のんでいない"], pastAff: ["飲んでいた", "のんでいた"], pastNeg: ["飲んでいなかった", "のんでいなかった"] },
+            rule: "~ています 句型轉換為普通形即改為 ~ている。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>話<rt>はな</rt></ruby>します", politeText: "話します", meaning: "說話",
+            forms: { presAff: ["話す", "はなす"], presNeg: ["話さない", "はなさない"], pastAff: ["話した", "はなした"], pastNeg: ["話さなかった", "はなさなかった"] },
+            rule: "字尾「し」無音便，た形直接加「た」：話した。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>待<rt>ま</rt></ruby>ちます", politeText: "待ちます", meaning: "等待",
+            forms: { presAff: ["待つ", "まつ"], presNeg: ["待たない", "またない"], pastAff: ["待った", "まった"], pastNeg: ["待たなかった", "またなかった"] },
+            rule: "字尾「ち」在た形進行促音便：待った。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>持<rt>も</rt></ruby>ちます", politeText: "持ちます", meaning: "拿 / 持有",
+            forms: { presAff: ["持つ", "もつ"], presNeg: ["持たない", "もたない"], pastAff: ["持った", "もった"], pastNeg: ["持たなかった", "もたなかった"] },
+            rule: "字尾「ち」在た形進行促音便：持った。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>帰<rt>かえ</rt></ruby>ります", politeText: "帰ります", meaning: "回家",
+            forms: { presAff: ["帰る", "かえる"], presNeg: ["帰らない", "かえらない"], pastAff: ["帰った", "かえった"], pastNeg: ["帰らなかった", "かえらなかった"] },
+            rule: "字尾「り」在た形進行促音便：帰った。（注意：帰る為一類動詞特例）"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>切<rt>き</rt></ruby>ります", politeText: "切ります", meaning: "剪 / 切",
+            forms: { presAff: ["切る", "きる"], presNeg: ["切らない", "きらない"], pastAff: ["切った", "きった"], pastNeg: ["切らなかった", "きらなかった"] },
+            rule: "字尾「り」在た形進行促音便：切った。（切る為一類動詞特例）"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>撮<rt>と</rt></ruby>ります", politeText: "撮ります", meaning: "拍攝（照片/影片）",
+            forms: { presAff: ["撮る", "とる"], presNeg: ["撮らない", "とらない"], pastAff: ["撮った", "とった"], pastNeg: ["撮らなかった", "とらなかった"] },
+            rule: "字尾「り」在た形進行促音便：撮った。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>作<rt>つく</rt></ruby>ります", politeText: "作ります", meaning: "製作",
+            forms: { presAff: ["作る", "つくる"], presNeg: ["作らない", "つくらない"], pastAff: ["作った", "つくった"], pastNeg: ["作らなかった", "つくらなかった"] },
+            rule: "字尾「り」在た形進行促音便：作った。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>送<rt>おく</rt></ruby>ります", politeText: "送ります", meaning: "寄送",
+            forms: { presAff: ["送る", "おくる"], presNeg: ["送らない", "おくらない"], pastAff: ["送った", "おくった"], pastNeg: ["送らなかった", "おくらなかった"] },
+            rule: "字尾「り」在た形進行促音便：送った。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>貸<rt>か</rt></ruby>します", politeText: "貸します", meaning: "借出",
+            forms: { presAff: ["貸す", "かす"], presNeg: ["貸さない", "かさない"], pastAff: ["貸した", "かした"], pastNeg: ["貸さなかった", "かさなかった"] },
+            rule: "字尾「し」直接加「た」：貸した。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>遊<rt>あそ</rt></ruby>びます", politeText: "遊びます", meaning: "玩樂",
+            forms: { presAff: ["遊ぶ", "あそぶ"], presNeg: ["遊ばない", "あそばない"], pastAff: ["遊んだ", "あそんだ"], pastNeg: ["遊ばなかった", "あそぶなかった"] },
+            rule: "字尾「び」在た形進行「撥音便（濁音）」：遊んだ。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>呼<rt>よ</rt></ruby>びます", politeText: "呼びます", meaning: "呼喚 / 叫",
+            forms: { presAff: ["呼ぶ", "よぶ"], presNeg: ["呼ばない", "よばない"], pastAff: ["呼んだ", "よんだ"], pastNeg: ["呼ばなかった", "よばなかった"] },
+            rule: "字尾「ぶ」在た形進行「撥音便（濁音）」：呼んだ。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>読<rt>よ</rt></ruby>みます", politeText: "読みます", meaning: "閱讀",
+            forms: { presAff: ["読む", "よむ"], presNeg: ["読まない", "よまない"], pastAff: ["読んだ", "よんだ"], pastNeg: ["読まなかった", "よまなかった"] },
+            rule: "字尾「む」在た形進行「撥音便（濁音）」：読んだ。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>歌<rt>うた</rt></ruby>います", politeText: "歌います", meaning: "唱歌",
+            forms: { presAff: ["歌う", "うたう"], presNeg: ["歌わない", "うたわない"], pastAff: ["歌った", "うたった"], pastNeg: ["歌わなかった", "うたわなかった"] },
+            rule: "字尾「い」在ない形變「わ」，た形促音便：歌った。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>働<rt>はたら</rt></ruby>きます", politeText: "働きます", meaning: "工作",
+            forms: { presAff: ["働く", "はたらく"], presNeg: ["働かない", "hataらかない"], pastAff: ["働いた", "はたらいた"], pastNeg: ["働かなかった", "はたらかなかった"] },
+            rule: "字尾「き」的た形進行「い音便」：働いた。"
+        },
+        {
+            category: "v1", categoryName: "動詞 I 類",
+            politeHtml: "<ruby>終<rt>お</rt></ruby>わります", politeText: "終わります", meaning: "結束",
+            forms: { presAff: ["終わる", "おわる"], presNeg: ["終わらない", "おわらない"], pastAff: ["終わった", "おわった"], pastNeg: ["終わらなかった", "おわらなかった"] },
+            rule: "字尾「り」在た形進行促音便：終わった。"
+        },
+
+        // Group 2 Verbs
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>食<rt>た</rt></ruby>べます", politeText: "食べます", meaning: "吃",
+            forms: { presAff: ["食べる", "たべる"], presNeg: ["食べない", "たべない"], pastAff: ["食べた", "たべた"], pastNeg: ["食べなかった", "たべなかった"] },
+            rule: "二類動詞：直接去 ます 後分別加上 る、ない、た、なかった。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>見<rt>み</rt></ruby>ます", politeText: "見ます", meaning: "看",
+            forms: { presAff: ["見る", "みる"], presNeg: ["見ない", "みない"], pastAff: ["見た", "みた"], pastNeg: ["見なかった", "みなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>起<rt>お</rt></ruby>きます", politeText: "起きます", meaning: "起床",
+            forms: { presAff: ["起きる", "おきる"], presNeg: ["起きない", "おきない"], pastAff: ["起きた", "おきた"], pastNeg: ["起きなかった", "おきなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>寝<rt>ね</rt></ruby>ます", politeText: "寝ます", meaning: "睡覺",
+            forms: { presAff: ["寝る", "ねる"], presNeg: ["寝ない", "ねない"], pastAff: ["寝た", "ねた"], pastNeg: ["寝なかった", "ねなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>開<rt>あ</rt></ruby>けます", politeText: "開けます", meaning: "打開",
+            forms: { presAff: ["開ける", "あける"], presNeg: ["開けない", "あけない"], pastAff: ["開けた", "あけた"], pastNeg: ["開けなかった", "あけなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>閉<rt>し</rt></ruby>めます", politeText: "閉めます", meaning: "關閉",
+            forms: { presAff: ["閉める", "しめる"], presNeg: ["閉めない", "しめない"], pastAff: ["閉めた", "しめた"], pastNeg: ["閉めなかった", "しめなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>教<rt>おし</rt></ruby>えます", politeText: "教えます", meaning: "教導 / 告訴",
+            forms: { presAff: ["教える", "おしえる"], presNeg: ["教えない", "おしえない"], pastAff: ["教えた", "おしえた"], pastNeg: ["教えなかった", "おしえなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>忘<rt>わす</rt></ruby>れます", politeText: "忘れます", meaning: "忘記",
+            forms: { presAff: ["忘れる", "わすれる"], presNeg: ["忘れない", "わすれない"], pastAff: ["忘れた", "わすれた"], pastNeg: ["忘れなかった", "わすれなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>出<rt>で</rt></ruby>かけます", politeText: "出かけます", meaning: "出門",
+            forms: { presAff: ["出かける", "でかける"], presNeg: ["出かけない", "でかけない"], pastAff: ["出かけた", "でかけた"], pastNeg: ["出かけなかった", "でかけなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+        {
+            category: "v2", categoryName: "動詞 II 類",
+            politeHtml: "<ruby>入<rt>い</rt></ruby>れます", politeText: "入れます", meaning: "放入",
+            forms: { presAff: ["入れる", "いれる"], presNeg: ["入れない", "いれない"], pastAff: ["入れた", "いれた"], pastNeg: ["入れなかった", "入れなかった"] },
+            rule: "二類動詞：去 ます 接各時態詞尾。"
+        },
+
+        // Group 3 Verbs
+        {
+            category: "v3", categoryName: "動詞 III 類",
+            politeHtml: "します", politeText: "します", meaning: "做",
+            forms: { presAff: ["する"], presNeg: ["しない"], pastAff: ["した"], pastNeg: ["しなかった"] },
+            rule: "三類動詞不規則變化：します → する / しない / した / しなかった。"
+        },
+        {
+            category: "v3", categoryName: "動詞 III 類",
+            politeHtml: "きます", politeText: "きます", meaning: "來",
+            forms: { presAff: ["くる", "來る"], presNeg: ["こない", "來ない"], pastAff: ["きた", "來た"], pastNeg: ["こなかった", "來なかった"] },
+            rule: "三類動詞「來（きます）」讀音改變：くる / こない / きた / こなかった。"
+        },
+        {
+            category: "v3", categoryName: "動詞 III 類",
+            politeHtml: "<ruby>勉<rt>べん</rt>強<rt>きょう</rt></ruby>します", politeText: "勉強します", meaning: "讀書 / 學習",
+            forms: { presAff: ["勉強する", "べんきょうする"], presNeg: ["勉強しない", "べんきょうしない"], pastAff: ["勉強した", "べんきょうした"], pastNeg: ["勉強しなかった", "べんきょうしなかった"] },
+            rule: "動作名詞 + します 屬於三類動詞：改為 ~する / ~しない / ~した / ~しなかった。"
+        },
+        {
+            category: "v3", categoryName: "動詞 III 類",
+            politeHtml: "<ruby>散<rt>さん</rt>歩<rt>ぽ</rt></ruby>します", politeText: "散歩します", meaning: "散步",
+            forms: { presAff: ["散歩する", "さんぽする"], presNeg: ["散歩しない", "さんぽしない"], pastAff: ["散歩した", "さんぽした"], pastNeg: ["散歩しなかった", "さんぽしなかった"] },
+            rule: "動作名詞 + します 屬於三類動詞。"
+        },
+        {
+            category: "v3", categoryName: "動詞 III 類",
+            politeHtml: "<ruby>洗<rt>せん</rt>濯<rt>たく</rt></ruby>します", politeText: "洗濯します", meaning: "洗衣服",
+            forms: { presAff: ["洗濯する", "せんたくする"], presNeg: ["洗濯しない", "せんたくしない"], pastAff: ["洗濯した", "せんたくした"], pastNeg: ["洗濯しなかった", "せんたくしなかった"] },
+            rule: "動作名詞 + します 屬於三類動詞。"
+        },
+        {
+            category: "v3", categoryName: "動詞 III 類",
+            politeHtml: "<ruby>掃<rt>そう</rt>除<rt>じ</rt></ruby>します", politeText: "掃除します", meaning: "打掃",
+            forms: { presAff: ["掃除する", "そうじする"], presNeg: ["掃除しない", "そうじしない"], pastAff: ["掃除した", "そうじした"], pastNeg: ["掃除しなかった", "そうじしなかった"] },
+            rule: "動作名詞 + します 屬於三類動詞。"
+        },
+        {
+            category: "v3", categoryName: "動詞 III 類",
+            politeHtml: "<ruby>予<rt>よ</rt>約<rt>やく</rt></ruby>します", politeText: "予約します", meaning: "預約",
+            forms: { presAff: ["予約する", "よやくする"], presNeg: ["予約しない", "よやくしない"], pastAff: ["予約した", "よやくした"], pastNeg: ["予約しなかった", "よやくしなかった"] },
+            rule: "動作名詞 + します 屬於三類動詞。"
+        },
+
+        // i-Adjectives
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>高<rt>たか</rt></ruby>かったです", politeText: "高かったです", meaning: "貴 / 高 (過去式)",
+            forms: { presAff: ["高い", "たかい"], presNeg: ["高くない", "たかくない"], pastAff: ["高かった", "たかかった"], pastNeg: ["高くなかった", "たかくなかった"] },
+            rule: "い形容詞：普通形直接去掉句尾的 です。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>安<rt>やす</rt></ruby>いです", politeText: "安いです", meaning: "便宜",
+            forms: { presAff: ["安い", "やすい"], presNeg: ["安くない", "やすくない"], pastAff: ["安かった", "やすかった"], pastNeg: ["安くなかった", "やすかった"] },
+            rule: "い形容詞去 です 進行四態變化。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>暑<rt>あつ</rt></ruby>いです", politeText: "暑いです", meaning: "熱",
+            forms: { presAff: ["暑い", "あツイ"], presNeg: ["暑くない", "あつくない"], pastAff: ["暑かった", "あつかった"], pastNeg: ["暑くなかった", "あつくなかった"] },
+            rule: "い形容詞否定留「くない」，過去肯定留「かった」，過去否定留「くなかった」。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞 (特例)",
+            politeHtml: "いいです", politeText: "いいです", meaning: "好",
+            forms: { presAff: ["いい", "よい"], presNeg: ["よくない"], pastAff: ["よかった"], pastNeg: ["よくなかった"] },
+            rule: "「いいです」除現在肯定外，其餘時態皆需以「よく～」進行變化。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>大<rt>おお</rt></ruby>きいです", politeText: "巨いです", meaning: "大",
+            forms: { presAff: ["大きい", "おおきい"], presNeg: ["大きくない", "おおきくない"], pastAff: ["大きかった", "おおきかった"], pastNeg: ["大きくなかった", "おおきくなかった"] },
+            rule: "い形容詞去 です 進行四態變化。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>小<rt>ちい</rt></ruby>さいです", politeText: "小さいです", meaning: "小",
+            forms: { presAff: ["小さい", "ちいさい"], presNeg: ["小さくない", "ちいさくない"], pastAff: ["小さかった", "ちいさかった"], pastNeg: ["小さくなかった", "ちいさくなかった"] },
+            rule: "い形容詞去 です 進行四態變化。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>新<rt>あたら</rt></ruby>しいです", politeText: "新しいです", meaning: "新",
+            forms: { presAff: ["新しい", "あたらしい"], presNeg: ["新しくない", "あたらしくない"], pastAff: ["新しかった", "あたらしかった"], pastNeg: ["新しくなかった", "あたらしくなかった"] },
+            rule: "い形容詞去 です 進行四態變化。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>古<rt>ふる</rt></ruby>いです", politeText: "古いです", meaning: "舊",
+            forms: { presAff: ["古い", "ふるい"], presNeg: ["古くない", "ふるくない"], pastAff: ["古かった", "ふるかった"], pastNeg: ["古くなかった", "ふるくなかった"] },
+            rule: "い形容詞去 です 進行四態變化。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>易<rt>やさ</rt></ruby>しいです", politeText: "易しいです", meaning: "簡單 / 容易",
+            forms: { presAff: ["易しい", "やさしい"], presNeg: ["易しくない", "やさしくない"], pastAff: ["易しかった", "やさしかった"], pastNeg: ["易しくなかった", "やさしくなかった"] },
+            rule: "い形容詞去 です 進行四態變化。"
+        },
+        {
+            category: "adj-i", categoryName: "い形容詞",
+            politeHtml: "<ruby>難<rt>むずか</rt></ruby>しいです", politeText: "難しいです", meaning: "困難",
+            forms: { presAff: ["難しい", "むずかしい"], presNeg: ["難しくない", "むずかしくない"], pastAff: ["難しかった", "むずかしかった"], pastNeg: ["難しくなかった", "むずかしくなかった"] },
+            rule: "い形容詞去 です 進行四態變化。"
+        },
+
+        // na-Adjectives & Nouns
+        {
+            category: "adj-na", categoryName: "な形容詞",
+            politeHtml: "<ruby>親<rt>しん</rt>切<rt>せつ</rt></ruby>です", politeText: "親切です", meaning: "親切",
+            forms: { presAff: ["親切だ", "しんせつだ"], presNeg: ["親切じゃない", "しんせつじゃない", "親切ではない"], pastAff: ["親切だった", "しんせつだった"], pastNeg: ["親切じゃなかった", "しんせつじゃなかった", "親切ではなかった"] },
+            rule: "な形容詞/名詞：現在肯定 です → だ；現在否定 → じゃない；過去肯定 → だった。"
+        },
+        {
+            category: "adj-na", categoryName: "な形容詞",
+            politeHtml: "<ruby>便<rt>べん</rt>利<rt>り</rt></ruby>です", politeText: "便利です", meaning: "方便",
+            forms: { presAff: ["便利だ", "べんりだ"], presNeg: ["便利じゃない", "べんりじゃない"], pastAff: ["便利だった", "べんりだった"], pastNeg: ["便利じゃなかった", "べんりじゃなかった"] },
+            rule: "な形容詞：です → だ / じゃない / だった / じゃなかった。"
+        },
+        {
+            category: "adj-na", categoryName: "な形容詞",
+            politeHtml: "<ruby>賑<rt>にぎ</rt></ruby>やかです", politeText: "賑やかです", meaning: "熱鬧",
+            forms: { presAff: ["賑やかだ", "にぎやかだ"], presNeg: ["賑やかじゃない", "にぎやかじゃない"], pastAff: ["賑やかだった", "にぎやかだった"], pastNeg: ["賑やかじゃなかった", "にぎやかじゃなかった"] },
+            rule: "な形容詞：です → だ / じゃない / だった / じゃなかった。"
+        },
+        {
+            category: "adj-na", categoryName: "な形容詞",
+            politeHtml: "<ruby>好<rt>す</rt></ruby>きです", politeText: "好きです", meaning: "喜歡",
+            forms: { presAff: ["好きだ", "すきだ"], presNeg: ["好きじゃない", "すきじゃない"], pastAff: ["好きだった", "すきだった"], pastNeg: ["好きじゃなかった", "すきじゃなかった"] },
+            rule: "な形容詞：です → だ / じゃない / だった / じゃなかった。"
+        },
+        {
+            category: "adj-na", categoryName: "な形容詞",
+            politeHtml: "<ruby>上<rt>じょう</rt>手<rt>ず</rt></ruby>です", politeText: "上手です", meaning: "擅長",
+            forms: { presAff: ["上手だ", "じょうずだ"], presNeg: ["上手じゃない", "じょうずじゃない"], pastAff: ["上手だった", "じょうずだった"], pastNeg: ["上手じゃなかった", "じょうずじゃなかった"] },
+            rule: "な形容詞：です → だ / じゃない / だった / じゃなかった。"
+        },
+        {
+            category: "adj-na", categoryName: "名詞",
+            politeHtml: "<ruby>雨<rt>あめ</rt></ruby>です", politeText: "雨です", meaning: "下雨",
+            forms: { presAff: ["雨だ", "あめだ"], presNeg: ["雨じゃない", "あめじゃない", "雨ではない"], pastAff: ["雨だった", "あめだった"], pastNeg: ["雨じゃなかった", "あめじゃなかった", "雨ではなかった"] },
+            rule: "名詞變化與 な形容詞 完全相同。"
+        },
+        {
+            category: "adj-na", categoryName: "名詞",
+            politeHtml: "<ruby>晴<rt>は</rt></ruby>れです", politeText: "晴れです", meaning: "晴天",
+            forms: { presAff: ["晴れだ", "はれだ"], presNeg: ["晴れじゃない", "はれじゃない"], pastAff: ["晴れだった", "はれだった"], pastNeg: ["晴れじゃなかった", "はれじゃなかった"] },
+            rule: "名詞普通形變化與 な形容詞 相同。"
+        },
+        {
+            category: "adj-na", categoryName: "名詞",
+            politeHtml: "<ruby>学<rt>がく</rt>生<rt>せい</rt></ruby>です", politeText: "学生です", meaning: "學生",
+            forms: { presAff: ["学生だ", "がくせいだ"], presNeg: ["学生じゃない", "がくせいじゃない"], pastAff: ["学生だった", "がくせいだった"], pastNeg: ["学生じゃなかった", "がくせいじゃなかった"] },
+            rule: "名詞普通形變化與 な形容詞 相同。"
+        },
+        {
+            category: "adj-na", categoryName: "名詞",
+            politeHtml: "<ruby>病<rt>びょう</rt>気<rt>き</rt></ruby>です", politeText: "病気です", meaning: "生病",
+            forms: { presAff: ["病気だ", "びょうきだ"], presNeg: ["病気じゃない", "びょうきじゃない"], pastAff: ["病気だった", "びょうきだった"], pastNeg: ["病気じゃなかった", "びょうきじゃなかった"] },
+            rule: "名詞普通形變化與 な形容詞 相同。"
+        }
+    ];
+
+    const tenseMap = {
+        presAff: { name: "現在肯定 (辭書形)", key: "presAff" },
+        presNeg: { name: "現在否定 (ない形)", key: "presNeg" },
+        pastAff: { name: "過去肯定 (た形)", key: "pastAff" },
+        pastNeg: { name: "過去否定 (なかった)", key: "pastNeg" }
+    };
+
+    // --- STATE VARIABLES ---
+    let activeCategories = ["v1", "v2", "v3", "adj-i", "adj-na"];
+
+    let choiceStats = JSON.parse(localStorage.getItem('n5_choiceStats')) || { correct: 0, incorrect: 0, correctList: [], incorrectList: [] };
+    let typingStats = JSON.parse(localStorage.getItem('n5_typingStats')) || { correct: 0, incorrect: 0, correctList: [], incorrectList: [] };
+
+    // Choice Quiz State
+    let choiceQueue = [];
+    let currentChoiceItem = null;
+    let currentChoiceTargetTense = null;
+    let hasChoiceAnswered = false;
+    let currentCorrectAnswer = "";
+
+    // Typing Quiz State
+    let quizQueue = [];
+    let currentQuizItem = null;
+    let currentTargetTense = null;
+    let hasAnswered = false;
+
+    // Flashcard State
+    let flashcardList = [...vocabulary];
+    let fcIndex = 0;
+
+    // Modal Next Action Callback
+    let onModalNextAction = null;
+
+    // --- SAVE TO LOCALSTORAGE ---
+    function saveProgress() {
+        localStorage.setItem('n5_choiceStats', JSON.stringify(choiceStats));
+        localStorage.setItem('n5_typingStats', JSON.stringify(typingStats));
+    }
+
+    // --- STATS DISPLAY & RECORDING ---
+    function updateStatsDisplay(mode) {
+        if (mode === 'choice') {
+            document.getElementById('cq-correct-btn').textContent = `對: ${choiceStats.correct}`;
+            document.getElementById('cq-incorrect-btn').textContent = `錯: ${choiceStats.incorrect}`;
+        } else {
+            document.getElementById('tq-correct-btn').textContent = `對: ${typingStats.correct}`;
+            document.getElementById('tq-incorrect-btn').textContent = `錯: ${typingStats.incorrect}`;
+        }
+        saveProgress();
+    }
+
+    function showHistory(mode, type) {
+        const stats = (mode === 'choice') ? choiceStats : typingStats;
+        const list = (type === 'correct') ? stats.correctList : stats.incorrectList;
+        const titleElem = document.getElementById('history-modal-title');
+        const contentElem = document.getElementById('history-modal-content');
+        
+        titleElem.innerHTML = type === 'correct' ? 
+            `<span style="color:#15803d;"><i class="fa-solid fa-circle-check"></i> 答對題目列表 (${list.length}題)</span>` : 
+            `<span style="color:#b91c1c;"><i class="fa-solid fa-circle-xmark"></i> 答錯題目列表 (${list.length}題)</span>`;
+        
+        if (list.length === 0) {
+            contentElem.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding: 30px 0;">目前尚無記錄</div>`;
+        } else {
+            let html = '';
+            list.forEach((item, index) => {
+                html += `
+                    <div style="background:var(--bg-page); border:1px solid var(--border-light); border-radius:8px; padding:10px 12px; margin-bottom:8px; font-size:13px;">
+                        <div style="font-weight:800; color:var(--text-main); margin-bottom:2px;">
+                            ${index + 1}. ${item.word} <span style="font-weight:500; color:var(--text-sub);">(${item.meaning})</span>
+                        </div>
+                        <div style="color:var(--text-sub); margin-bottom:2px;">目標時態：<b>${item.target}</b></div>
+                        <div style="color:var(--success); font-weight:700;">正確答案：${item.correctAnswer}</div>
+                        ${mode === 'typing' && type === 'incorrect' ? `<div style="color:var(--accent-pink); font-weight:700;">你的輸入：${item.userAnswer || '(未輸入)'}</div>` : ''}
+                    </div>
+                `;
+            });
+            contentElem.innerHTML = html;
+        }
+        
+        document.getElementById('history-modal').classList.add('show');
+    }
+
+    function closeHistoryModal() {
+        document.getElementById('history-modal').classList.remove('show');
+    }
+
+    // --- COLLAPSIBLE FILTER LOGIC ---
+    function toggleFilterGroup(groupId) {
+        const filterGroup = document.getElementById(groupId);
+        filterGroup.classList.toggle('open');
+    }
+
+    // --- MODAL FEEDBACK LOGIC ---
+    function showModal(isCorrect, primaryAnswer, ruleText, nextCallback) {
+        const modal = document.getElementById('feedback-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalText = document.getElementById('modal-text');
+        const modalNextBtn = document.getElementById('modal-next-btn');
+
+        if (isCorrect) {
+            modalTitle.innerHTML = `<span style="color:#15803d;"><i class="fa-solid fa-circle-check"></i> 回答正確！素晴らしい！</span>`;
+        } else {
+            modalTitle.innerHTML = `<span style="color:#b91c1c;"><i class="fa-solid fa-circle-xmark"></i> 答錯囉！正確答案是：<b>${primaryAnswer}</b></span>`;
+        }
+
+        modalText.innerHTML = `<b>文法變化法則：</b><br>${ruleText}`;
+        onModalNextAction = nextCallback;
+
+        modalNextBtn.onclick = () => {
+            closeModal();
+            if (onModalNextAction) onModalNextAction();
+        };
+
+        modal.classList.add('show');
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('feedback-modal');
+        modal.classList.remove('show');
+    }
+
+    // --- TAB SWITCHING ---
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.view-section').forEach(view => view.classList.remove('active'));
+
+        if (tabName === 'choice') {
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            document.getElementById('view-choice').classList.add('active');
+            if (choiceQueue.length === 0) initChoiceQueue();
+        } else if (tabName === 'quiz') {
+            document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            document.getElementById('view-quiz').classList.add('active');
+            if (quizQueue.length === 0) initQuizQueue();
+        } else if (tabName === 'flashcards') {
+            document.querySelectorAll('.tab-btn')[2].classList.add('active');
+            document.getElementById('view-flashcards').classList.add('active');
+            renderFlashcard();
+        } else if (tabName === 'cheatsheet') {
+            document.querySelectorAll('.tab-btn')[3].classList.add('active');
+            document.getElementById('view-cheatsheet').classList.add('active');
+        }
+    }
+
+    // ================= MULTIPLE CHOICE QUIZ LOGIC =================
+    function initChoiceQueue() {
+        const filtered = vocabulary.filter(item => activeCategories.includes(item.category));
+        if (filtered.length === 0) return;
+
+        choiceQueue = [];
+        const tenses = ['presAff', 'presNeg', 'pastAff', 'pastNeg'];
+        filtered.forEach(item => {
+            tenses.forEach(tenseKey => {
+                choiceQueue.push({ item: item, tenseKey: tenseKey });
+            });
+        });
+
+        for (let i = choiceQueue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [choiceQueue[i], choiceQueue[j]] = [choiceQueue[j], choiceQueue[i]];
+        }
+
+        nextChoiceQuestion();
+    }
+
+    function resetChoiceQuiz() {
+        choiceStats = { correct: 0, incorrect: 0, correctList: [], incorrectList: [] };
+        updateStatsDisplay('choice');
+        initChoiceQueue();
+    }
+
+    function nextChoiceQuestion() {
+        hasChoiceAnswered = false;
+        closeModal();
+        
+        if (choiceQueue.length === 0) {
+            showCustomAlert('🎉 恭喜！您已完成選擇題測驗當前範圍內的所有題目！將自動洗牌重置。', '恭喜完成');
+            initChoiceQueue();
+            return;
+        }
+
+        const currentQ = choiceQueue.pop();
+        currentChoiceItem = currentQ.item;
+        currentChoiceTargetTense = tenseMap[currentQ.tenseKey];
+
+        document.getElementById('cq-category').textContent = currentChoiceItem.categoryName;
+        document.getElementById('cq-target').textContent = `目標：${currentChoiceTargetTense.name}`;
+        
+        document.getElementById('cq-word').innerHTML = currentChoiceItem.politeHtml;
+        document.getElementById('cq-meaning').textContent = `（丁寧形：${currentChoiceItem.meaning}）`;
+        document.getElementById('cq-remaining').textContent = `剩餘：${choiceQueue.length + 1} 題`;
+
+        currentCorrectAnswer = currentChoiceItem.forms[currentChoiceTargetTense.key][0];
+
+        let options = [
+            currentChoiceItem.forms.presAff[0],
+            currentChoiceItem.forms.presNeg[0],
+            currentChoiceItem.forms.pastAff[0],
+            currentChoiceItem.forms.pastNeg[0]
+        ];
+
+        for (let i = options.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [options[i], options[j]] = [options[j], options[i]];
+        }
+
+        const grid = document.getElementById('choice-grid');
+        grid.innerHTML = '';
+        options.forEach(optText => {
+            const btn = document.createElement('button');
+            btn.className = 'choice-btn';
+            btn.textContent = optText;
+            btn.onclick = () => selectChoiceOption(btn, optText);
+            grid.appendChild(btn);
+        });
+    }
+
+    function selectChoiceOption(selectedBtn, selectedText) {
+        if (hasChoiceAnswered) return;
+        hasChoiceAnswered = true;
+
+        const allBtns = document.querySelectorAll('.choice-btn');
+        allBtns.forEach(btn => {
+            btn.disabled = true;
+            if (btn.textContent === currentCorrectAnswer) {
+                btn.classList.add('correct');
+            }
+        });
+
+        const isCorrect = (selectedText === currentCorrectAnswer);
+        if (!isCorrect) {
+            selectedBtn.classList.add('wrong');
+        }
+
+        const recordEntry = {
+            word: currentChoiceItem.politeText,
+            meaning: currentChoiceItem.meaning,
+            target: currentChoiceTargetTense.name,
+            correctAnswer: currentCorrectAnswer,
+            userAnswer: selectedText
+        };
+
+        if (isCorrect) {
+            choiceStats.correct++;
+            choiceStats.correctList.push(recordEntry);
+        } else {
+            choiceStats.incorrect++;
+            choiceStats.incorrectList.push(recordEntry);
+        }
+        updateStatsDisplay('choice');
+
+        setTimeout(() => {
+            showModal(isCorrect, currentCorrectAnswer, currentChoiceItem.rule, nextChoiceQuestion);
+        }, 300);
+    }
+
+    // ================= TYPING QUIZ LOGIC =================
+    function initQuizQueue() {
+        const filtered = vocabulary.filter(item => activeCategories.includes(item.category));
+        if (filtered.length === 0) return;
+
+        quizQueue = [];
+        const tenses = ['presAff', 'presNeg', 'pastAff', 'pastNeg'];
+        filtered.forEach(item => {
+            tenses.forEach(tenseKey => {
+                quizQueue.push({ item: item, tenseKey: tenseKey });
+            });
+        });
+
+        for (let i = quizQueue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [quizQueue[i], quizQueue[j]] = [quizQueue[j], quizQueue[i]];
+        }
+
+        nextQuestion();
+    }
+
+    function resetQuiz() {
+        typingStats = { correct: 0, incorrect: 0, correctList: [], incorrectList: [] };
+        updateStatsDisplay('typing');
+        initQuizQueue();
+    }
+
+    function updateFilters() {
+        activeCategories = [];
+        if (document.getElementById('cat-v1').checked) activeCategories.push('v1');
+        if (document.getElementById('cat-v2').checked) activeCategories.push('v2');
+        if (document.getElementById('cat-v3').checked) activeCategories.push('v3');
+        if (document.getElementById('cat-adj-i').checked) activeCategories.push('adj-i');
+        if (document.getElementById('cat-adj-na').checked) activeCategories.push('adj-na');
+        
+        if (activeCategories.length === 0) {
+            showCustomAlert('請至少勾選一個題型類別！', '設定提醒');
+            document.getElementById('cat-v1').checked = true;
+            activeCategories.push('v1');
+        }
+        initQuizQueue();
+        initChoiceQueue();
+    }
+
+    function handleInputKeydown(e) {
+        if (e.key === 'Enter') {
+            if (!hasAnswered) {
+                checkTypeAnswer();
+            }
+        }
+    }
+
+    function nextQuestion() {
+        hasAnswered = false;
+        closeModal();
+        
+        const inputElem = document.getElementById('type-input');
+        inputElem.value = '';
+        inputElem.disabled = false;
+        
+        document.getElementById('submit-btn').disabled = false;
+        
+        if (quizQueue.length === 0) {
+            showCustomAlert('🎉 恭喜！您已完成打字測驗當前範圍內的所有題目！將自動洗牌重置。', '恭喜完成');
+            initQuizQueue();
+            return;
+        }
+
+        const currentQ = quizQueue.pop();
+        currentQuizItem = currentQ.item;
+        currentTargetTense = tenseMap[currentQ.tenseKey];
+
+        document.getElementById('q-category').textContent = currentQuizItem.categoryName;
+        document.getElementById('q-target').textContent = `目標：${currentTargetTense.name}`;
+        
+        document.getElementById('q-word').innerHTML = currentQuizItem.politeHtml;
+        document.getElementById('q-meaning').textContent = `（丁寧形：${currentQuizItem.meaning}）`;
+        
+        document.getElementById('q-remaining').textContent = `剩餘：${quizQueue.length + 1} 題`;
+    }
+
+    function checkTypeAnswer() {
+        if (hasAnswered) return;
+        
+        const inputElem = document.getElementById('type-input');
+        const userInput = inputElem.value.trim();
+        
+        if (!userInput) return;
+        
+        hasAnswered = true;
+        inputElem.disabled = true;
+        document.getElementById('submit-btn').disabled = true;
+
+        const validAnswers = currentQuizItem.forms[currentTargetTense.key];
+        const isCorrect = validAnswers.includes(userInput);
+        const primaryAnswer = validAnswers[0];
+
+        const recordEntry = {
+            word: currentQuizItem.politeText,
+            meaning: currentQuizItem.meaning,
+            target: currentTargetTense.name,
+            correctAnswer: primaryAnswer,
+            userAnswer: userInput
+        };
+
+        if (isCorrect) {
+            typingStats.correct++;
+            typingStats.correctList.push(recordEntry);
+        } else {
+            typingStats.incorrect++;
+            typingStats.incorrectList.push(recordEntry);
+        }
+        updateStatsDisplay('typing');
+
+        setTimeout(() => {
+            showModal(isCorrect, primaryAnswer, currentQuizItem.rule, nextQuestion);
+        }, 200);
+    }
+
+    // ================= FLASHCARD LOGIC =================
+    function filterFlashcards(type) {
+        if (type === 'all') flashcardList = [...vocabulary];
+        else if (type === 'verb') flashcardList = vocabulary.filter(v => v.category.startsWith('v'));
+        else if (type === 'adj') flashcardList = vocabulary.filter(v => v.category.startsWith('adj'));
+        
+        fcIndex = 0;
+        renderFlashcard();
+    }
+
+    function renderFlashcard() {
+        if (flashcardList.length === 0) return;
+        const cardData = flashcardList[fcIndex];
+
+        const cardElem = document.getElementById('flashcard');
+        cardElem.classList.remove('flipped');
+
+        setTimeout(() => {
+            document.getElementById('fc-cat-badge').textContent = cardData.categoryName;
+            document.getElementById('fc-polite').innerHTML = cardData.politeHtml;
+            document.getElementById('fc-meaning').textContent = `意思：${cardData.meaning}`;
+
+            document.getElementById('fc-f1').textContent = cardData.forms.presAff[0];
+            document.getElementById('fc-f2').textContent = cardData.forms.presNeg[0];
+            document.getElementById('fc-f3').textContent = cardData.forms.pastAff[0];
+            document.getElementById('fc-f4').textContent = cardData.forms.pastNeg[0];
+
+            document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${flashcardList.length}`;
+        }, 150);
+    }
+
+    function flipCard() {
+        const cardElem = document.getElementById('flashcard');
+        cardElem.classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+        if (fcIndex < flashcardList.length - 1) {
+            fcIndex++;
+            renderFlashcard();
+        }
+    }
+
+    function prevFlashcard() {
+        if (fcIndex > 0) {
+            fcIndex--;
+            renderFlashcard();
+        }
+    }
+
+    // 啟動初始化
+    updateStatsDisplay('choice');
+    updateStatsDisplay('typing');
+    if (choiceQueue.length === 0) initChoiceQueue();
+    if (quizQueue.length === 0) initQuizQueue();
+    filterFlashcards('all');
+</script>
+</body>
+</html>

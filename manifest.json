@@ -1,0 +1,21 @@
+{
+  "name": "N5 Plain Form Drill",
+  "short_name": "N5速習",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0284c7",
+  "theme_color": "#0284c7",
+  "description": "提供選擇題測驗與打字特訓，快速熟悉日文 N5 普通形變化",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
